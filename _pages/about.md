@@ -371,7 +371,7 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
 ### 📰 News
 
 <ul class="news-list">
-  <li><time datetime="2026-12">2026.12</time><span>我现任泛太平洋因果推断大会（PCIC）委员会委员。</span></li>
+  <li><time datetime="2026-12">2026.12</time><span>我现任泛太平洋因果推断大会（PCIC）委员会委员。<br>以往届为例，2026 年 7 月举行的第八届大会组委会设主席 1 名，另有来自世界各地高校的 <strong>18 名委员</strong>。<a href="https://spco.cc/pcic2026/committee.html">查看该届名单</a></span></li>
   <li><time datetime="2026-11">2026.11</time><span>我们实验室联合多家合作团队发布了首个面向统计研究全流程的统计基模能力基准测试 <a href="https://mp.weixin.qq.com/s/TmYHb77PBA3XiPg9eqQSCA">StatArena</a>，系统评估基础模型在估计、不确定性量化、因果推断、实验设计与统计决策等任务中的统计智能与可靠性。</span></li>
   <li><time datetime="2026-11">2026.11</time><span>我们与 Xiaojie Mao、Nathan Kallus 以及 Masatoshi Uehara 的工作 <strong>A Minimax Learning Approach for Causal Inference Under Unmeasured Confounding with Negative Controls 被 JMLR 接收</strong>。</span></li>
   <li><time datetime="2026-11">2026.11</time><span>我将于香港城市大学共同组织第 8 届分布式人工智能国际会议（<a href="https://adai.ai/dai/2026/">The 8th International Conference on Distributed Artificial Intelligence，DAI 2026</a>）的研讨会“Adaptive Decision Making: Foundations, Algorithms, and Agentic Systems”。如感兴趣，欢迎与我联系。</span></li>
@@ -469,7 +469,7 @@ He is recruiting [PhD students, master’s students, and research interns](https
 ### 📰 News
 
 <ul class="news-list">
-  <li><time datetime="2026-12">2026.12</time><span>I serve on the committee of the Pacific Causal Inference Conference (PCIC).</span></li>
+  <li><time datetime="2026-12">2026.12</time><span>I serve on the committee of the Pacific Causal Inference Conference (PCIC).<br>At the eighth conference in July 2026, the organizing committee had one chair and <strong>18 members</strong> from universities around the world. <a href="https://spco.cc/pcic2026/committee.html">See the 2026 committee roster.</a></span></li>
   <li><time datetime="2026-11">2026.11</time><span>Our lab and collaborating teams have launched <a href="https://mp.weixin.qq.com/s/TmYHb77PBA3XiPg9eqQSCA">StatArena</a>, the first benchmark spanning the full statistical research pipeline, which evaluates the statistical intelligence and reliability of foundation models across estimation, uncertainty quantification, causal inference, experimental design, and statistical decision-making.</span></li>
   <li><time datetime="2026-11">2026.11</time><span>Our work with Xiaojie Mao, Nathan Kallus, and Masatoshi Uehara, <strong>A Minimax Learning Approach for Causal Inference Under Unmeasured Confounding with Negative Controls, has been accepted by JMLR</strong>.</span></li>
   <li><time datetime="2026-11">2026.11</time><span>I will co-organize “Adaptive Decision Making: Foundations, Algorithms, and Agentic Systems,” a workshop at <a href="https://adai.ai/dai/2026/">the 8th International Conference on Distributed Artificial Intelligence (DAI 2026)</a>, held at City University of Hong Kong. If you are interested, please feel free to contact me.</span></li>
