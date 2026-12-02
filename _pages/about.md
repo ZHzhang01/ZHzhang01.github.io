@@ -451,6 +451,7 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
 - **领域主席：** AAAI 2025，Artificial Intelligence with Causal Techniques（AICT）方向
 - **分会场主席：** Causality and Machine Learning，Tsinghua Sanya International Mathematics Forum（TSIMF）2026
 - **理事：** 中国现场统计研究会因果推断分会
+- **委员会委员：** 泛太平洋因果推断大会（PCIC）
 
 </section>
 
@@ -547,6 +548,7 @@ Gold Medal, 2018 Chinese Undergraduate Mathematics Competition Final (CMC; Top 1
 - **Area Chair:** AAAI 2025, Artificial Intelligence with Causal Techniques (AICT) track
 - **Session Chair:** Causality and Machine Learning, Tsinghua Sanya International Mathematics Forum (TSIMF) 2026
 - **Council Member:** Causal Inference Branch, Chinese Association for Applied Statistics (CAAS)
+- **Committee Member:** Pacific Causal Inference Conference (PCIC)
 
 </section>
 
