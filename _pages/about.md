@@ -210,6 +210,111 @@ html[data-home-lang="en"] .home-language-panel[data-lang="en"] {
   font-weight: 700;
 }
 
+.achievements-card {
+  margin: 1.4rem 0 1.75rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--global-border-color);
+  border-left: 4px solid #8b0000;
+  border-radius: 10px;
+  background: #fffafa;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.achievements-card > h3 {
+  margin: 0 0 0.85rem;
+  color: #8b0000;
+  font-weight: 700;
+}
+
+.achievement-list {
+  display: grid;
+  gap: 0;
+}
+
+.achievement-item {
+  padding: 0.8rem 0;
+}
+
+.achievement-item:first-child {
+  padding-top: 0;
+}
+
+.achievement-item:last-child {
+  padding-bottom: 0;
+}
+
+.achievement-item + .achievement-item {
+  border-top: 1px solid var(--global-border-color);
+}
+
+.achievement-item h4 {
+  margin: 0;
+  color: var(--global-text-color);
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.page__content .achievement-item h4 a,
+.page__content .achievement-item h4 a:visited,
+.page__content .achievement-item h4 a:hover,
+.page__content .achievement-item h4 a:focus {
+  color: #8b0000;
+  text-decoration: none;
+}
+
+.page__content .achievement-item h4 a:hover,
+.page__content .achievement-item h4 a:focus {
+  text-decoration: underline;
+}
+
+.achievement-item ul {
+  margin: 0.45rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.achievement-item li {
+  line-height: 1.55;
+}
+
+.author__cv-link-wrap {
+  margin: 0.65rem 0 0.2rem;
+  text-align: center;
+}
+
+.author__cv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 4.5rem;
+  padding: 0.42rem 0.8rem;
+  border: 1px solid #0b3d91;
+  border-radius: 999px;
+  color: #fff !important;
+  background: #0b3d91;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none !important;
+  box-shadow: 0 3px 10px rgba(11, 61, 145, 0.18);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.author__cv-button:hover,
+.author__cv-button:focus {
+  color: #fff !important;
+  background: #082f73;
+  box-shadow: 0 5px 14px rgba(11, 61, 145, 0.28);
+  transform: translateY(-1px);
+}
+
+.author__cv-button:focus-visible {
+  outline: 3px solid rgba(11, 61, 145, 0.28);
+  outline-offset: 2px;
+}
+
 .recruitment-card {
   margin: 1.4rem 0 1.75rem;
   padding: 1.15rem 1.25rem;
@@ -240,6 +345,18 @@ html[data-theme="dark"] .news-card {
 
 html[data-theme="dark"] .news-card h3 {
   color: #79b8ff;
+}
+
+html[data-theme="dark"] .achievements-card {
+  background: rgba(255, 138, 128, 0.055);
+}
+
+html[data-theme="dark"] .achievements-card > h3,
+html[data-theme="dark"] .page__content .achievement-item h4 a,
+html[data-theme="dark"] .page__content .achievement-item h4 a:visited,
+html[data-theme="dark"] .page__content .achievement-item h4 a:hover,
+html[data-theme="dark"] .page__content .achievement-item h4 a:focus {
+  color: #ff8a80;
 }
 
 html[data-theme="dark"] .recruitment-card h3 {
@@ -329,6 +446,7 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
   }
 
   .news-card,
+  .achievements-card,
   .recruitment-card {
     padding: 1rem;
   }
@@ -362,7 +480,7 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
 
 欢迎访问张智恒的主页！本实验室名为 **CAUSAL**（**C**ausal **A**nalysis for **U**nderlying **S**tructures **A**nd **L**earning），致力于在弱假设和复杂环境下发展高效、通用、自动化的因果推断方法，聚焦潜在结构的刻画，并将其与现代学习算法和决策系统相融合。[请查看 CAUSAL 实验室因果推断入门指南](https://github.com/ZHzhang01/ZHzhang01.github.io/blob/master/CAUSAL_Lab_Onboarding_Guide(3).pdf)。
 
-张智恒（英文姓名读音近似 “Zhee-hung Jahng”）自 2025 年 8 月起任[上海财经大学](https://www.sufe.edu.cn/)[统计与数据科学学院](https://ssds.sufe.edu.cn/)常任轨助理教授、博士生导师，同时兼职隶属于[上海财经大学大数据研究院](https://ibdr.sufe.edu.cn/)。此前，他于[清华大学交叉信息研究院](https://iiis.tsinghua.edu.cn/)（IIIS）获得博士学位，博士生导师为[王禹皓](https://yuhaow.github.io/)教授。他担任 2025 年度 [CCF—滴滴盖亚联合科研基金项目](https://outreach.didichuxing.com/app-outreach/CRFYS)“统一的多处理长期价值（LTV）因果模型”联合负责人，并担任人工智能领域顶会领域主席；现任 *Entropy*（中科院 1 区）特刊“**Recent Advances in Causal Machine Learning and Large Language Models**”的客座编辑（Guest Editor），并任泛太平洋因果推断大会（PCIC）委员会委员。
+张智恒（英文姓名读音近似 “Zhee-hung Jahng”）自 2025 年 8 月起任[上海财经大学](https://www.sufe.edu.cn/)[统计与数据科学学院](https://ssds.sufe.edu.cn/)常任轨助理教授、博士生导师，同时兼职隶属于[上海财经大学大数据研究院](https://ibdr.sufe.edu.cn/)。此前，他于[清华大学交叉信息研究院](https://iiis.tsinghua.edu.cn/)（IIIS）获得博士学位，博士生导师为[王禹皓](https://yuhaow.github.io/)教授。他担任 2025 年度 [CCF—滴滴盖亚联合科研基金项目](https://outreach.didichuxing.com/app-outreach/CRFYS)“统一的多处理长期价值（LTV）因果模型”联合负责人，并担任人工智能领域顶会领域主席；现任 *Entropy*（中科院 1 区）特刊“**Recent Advances in Causal Machine Learning and Large Language Models**”的客座编辑（Guest Editor）。
 
 他正在招收[博士生、硕士生和科研实习生](https://mp.weixin.qq.com/s/XkFc2gSXFDegj9HVEHGPaQ)。 请申请者完成[开源项目研究申请考核](/open-source-project-questionnaire/)或者[理论/方法研究申请考核](https://causal-lab-application.pelusojoule28475.chatgpt.site/)；入组成员请阅读[实验室规范与培养要求](/lab-guidelines/)。也可发送邮件至 zhangzhiheng@mail.shufe.edu.cn。此外，欢迎对因果推断感兴趣的老师和同学参加实验室的论文讨论会；可通过[微信公众号 CAUSAL-lab-SSDS-SUFE](https://raw.githubusercontent.com/ZHzhang01/ZHzhang01.github.io/master/images/reading_group_link.jpg)加入。
 
@@ -371,7 +489,6 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
 ### 📰 News
 
 <ul class="news-list">
-  <li><time datetime="2026-12">2026.12</time><span>我现任泛太平洋因果推断大会（PCIC）委员会委员。<br>以往届为例，2026 年 7 月举行的第八届大会组委会设主席 1 名，另有来自世界各地高校的 <strong>18 名委员</strong>。<a href="https://spco.cc/pcic2026/committee.html">查看该届名单</a></span></li>
   <li><time datetime="2026-11">2026.11</time><span>我们实验室联合多家合作团队发布了首个面向统计研究全流程的统计基模能力基准测试 <a href="https://mp.weixin.qq.com/s/TmYHb77PBA3XiPg9eqQSCA">StatArena</a>，系统评估基础模型在估计、不确定性量化、因果推断、实验设计与统计决策等任务中的统计智能与可靠性。</span></li>
   <li><time datetime="2026-11">2026.11</time><span>我们与 Xiaojie Mao、Nathan Kallus 以及 Masatoshi Uehara 的工作 <strong>A Minimax Learning Approach for Causal Inference Under Unmeasured Confounding with Negative Controls 被 JMLR 接收</strong>。</span></li>
   <li><time datetime="2026-11">2026.11</time><span>我将于香港城市大学共同组织第 8 届分布式人工智能国际会议（<a href="https://adai.ai/dai/2026/">The 8th International Conference on Distributed Artificial Intelligence，DAI 2026</a>）的研讨会“Adaptive Decision Making: Foundations, Algorithms, and Agentic Systems”。如感兴趣，欢迎与我联系。</span></li>
@@ -381,6 +498,8 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
 </ul>
 
 </div>
+
+{% include selected-achievements.html lang="zh" %}
 
 <div class="recruitment-card" markdown="1">
 
@@ -451,8 +570,8 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
 - **客座编辑：** *Entropy*（中科院 1 区）特刊“**Recent Advances in Causal Machine Learning and Large Language Models**”
 - **领域主席：** AAAI 2025，Artificial Intelligence with Causal Techniques（AICT）方向
 - **分会场主席：** Causality and Machine Learning，Tsinghua Sanya International Mathematics Forum（TSIMF）2026
+- **委员：** Pacific Causal Inference Conference（PCIC），2026.12 至今
 - **理事：** 中国现场统计研究会因果推断分会
-- **委员会委员：** 泛太平洋因果推断大会（PCIC）
 
 </section>
 
@@ -460,7 +579,7 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
 
 Welcome to Zhiheng's homepage! The lab is named **CAUSAL** (**C**ausal **A**nalysis for **U**nderlying **S**tructures **A**nd **L**earning). We develop efficient, general-purpose, and automated methods for causal inference under weak assumptions and in complex environments, with an emphasis on characterizing underlying structures and integrating them with modern learning algorithms and decision-making systems. [Read the CAUSAL Lab Onboarding Guide to Causal Inference](https://github.com/ZHzhang01/ZHzhang01.github.io/blob/master/CAUSAL_Lab_Onboarding_Guide(3).pdf).
 
-Since August 2025, Zhiheng Zhang (pronounced “Zhee-hung Jahng”) has been a tenure-track Assistant Professor and **PhD supervisor** at the [Shanghai University of Finance and Economics](https://www.sufe.edu.cn/), with his appointment in the [School of Statistics and Data Science](https://ssds.sufe.edu.cn/). He is also affiliated with the [Institute of Big Data Research](https://ibdr.sufe.edu.cn/). Previously, he received his PhD from the [Institute for Interdisciplinary Information Sciences](https://iiis.tsinghua.edu.cn/) (IIIS) at Tsinghua University, where he was advised by Professor [Yuhao Wang](https://yuhaow.github.io/). He is a co-Principal Investigator of the 2025 [CCF–DiDi Gaia Collaborative Research Fund project](https://outreach.didichuxing.com/app-outreach/CRFYS), “A Unified Causal Model for Multi-Treatment Lifetime Value (LTV),” and has served as an Area Chair for a top-tier artificial intelligence conference. He also serves as a Guest Editor for the *Entropy* (CAS Tier 1) Special Issue “**Recent Advances in Causal Machine Learning and Large Language Models**.” He is a committee member of the Pacific Causal Inference Conference (PCIC).
+Since August 2025, Zhiheng Zhang (pronounced “Zhee-hung Jahng”) has been a tenure-track Assistant Professor and **PhD supervisor** at the [Shanghai University of Finance and Economics](https://www.sufe.edu.cn/), with his appointment in the [School of Statistics and Data Science](https://ssds.sufe.edu.cn/). He is also affiliated with the [Institute of Big Data Research](https://ibdr.sufe.edu.cn/). Previously, he received his PhD from the [Institute for Interdisciplinary Information Sciences](https://iiis.tsinghua.edu.cn/) (IIIS) at Tsinghua University, where he was advised by Professor [Yuhao Wang](https://yuhaow.github.io/). He is a co-Principal Investigator of the 2025 [CCF–DiDi Gaia Collaborative Research Fund project](https://outreach.didichuxing.com/app-outreach/CRFYS), “A Unified Causal Model for Multi-Treatment Lifetime Value (LTV),” and has served as an Area Chair for a top-tier artificial intelligence conference. He also serves as a Guest Editor for the *Entropy* (CAS Tier 1) Special Issue “**Recent Advances in Causal Machine Learning and Large Language Models**.”
 
 He is recruiting [PhD students, master’s students, and research interns](https://mp.weixin.qq.com/s/XkFc2gSXFDegj9HVEHGPaQ). Applicants are requested to complete either the [Open-Source Project Research Application Assessment](/open-source-project-questionnaire/) or the [Theoretical/Methodological Research Application Assessment](https://causal-lab-application.pelusojoule28475.chatgpt.site/); new lab members should read the [Lab Guidelines and Training Requirements](/lab-guidelines/). Applications may also be sent by email to zhangzhiheng@mail.shufe.edu.cn. In addition, faculty members and students interested in causal inference are welcome to attend the lab’s paper discussion group; you can join via the [WeChat Official Account CAUSAL-lab-SSDS-SUFE](https://raw.githubusercontent.com/ZHzhang01/ZHzhang01.github.io/master/images/reading_group_link.jpg).
 
@@ -469,7 +588,6 @@ He is recruiting [PhD students, master’s students, and research interns](https
 ### 📰 News
 
 <ul class="news-list">
-  <li><time datetime="2026-12">2026.12</time><span>I serve on the committee of the Pacific Causal Inference Conference (PCIC).<br>At the eighth conference in July 2026, the organizing committee had one chair and <strong>18 members</strong> from universities around the world. <a href="https://spco.cc/pcic2026/committee.html">See the 2026 committee roster.</a></span></li>
   <li><time datetime="2026-11">2026.11</time><span>Our lab and collaborating teams have launched <a href="https://mp.weixin.qq.com/s/TmYHb77PBA3XiPg9eqQSCA">StatArena</a>, the first benchmark spanning the full statistical research pipeline, which evaluates the statistical intelligence and reliability of foundation models across estimation, uncertainty quantification, causal inference, experimental design, and statistical decision-making.</span></li>
   <li><time datetime="2026-11">2026.11</time><span>Our work with Xiaojie Mao, Nathan Kallus, and Masatoshi Uehara, <strong>A Minimax Learning Approach for Causal Inference Under Unmeasured Confounding with Negative Controls, has been accepted by JMLR</strong>.</span></li>
   <li><time datetime="2026-11">2026.11</time><span>I will co-organize “Adaptive Decision Making: Foundations, Algorithms, and Agentic Systems,” a workshop at <a href="https://adai.ai/dai/2026/">the 8th International Conference on Distributed Artificial Intelligence (DAI 2026)</a>, held at City University of Hong Kong. If you are interested, please feel free to contact me.</span></li>
@@ -479,6 +597,8 @@ He is recruiting [PhD students, master’s students, and research interns](https
 </ul>
 
 </div>
+
+{% include selected-achievements.html lang="en" %}
 
 <div class="recruitment-card" markdown="1">
 
@@ -549,8 +669,8 @@ Gold Medal, 2018 Chinese Undergraduate Mathematics Competition Final (CMC; Top 1
 - **Guest Editor:** *Entropy* (CAS Tier 1) Special Issue “**Recent Advances in Causal Machine Learning and Large Language Models**”
 - **Area Chair:** AAAI 2025, Artificial Intelligence with Causal Techniques (AICT) track
 - **Session Chair:** Causality and Machine Learning, Tsinghua Sanya International Mathematics Forum (TSIMF) 2026
+- **Committee Member:** Pacific Causal Inference Conference (PCIC), Dec. 2026–Present
 - **Council Member:** Causal Inference Branch, Chinese Association for Applied Statistics (CAAS)
-- **Committee Member:** Pacific Causal Inference Conference (PCIC)
 
 </section>
 
