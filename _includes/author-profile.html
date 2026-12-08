@@ -12,13 +12,6 @@
   {% else %}
     <img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" alt="{{ author.name }}">
   {% endif %}
-  {% if page.home_language_switcher %}
-    <div class="author__cv-link-wrap">
-      <a class="author__cv-button" href="{{ '/files/CV_1208.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View Zhiheng Zhang's curriculum vitae PDF">
-        <i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i><span>CV</span>
-      </a>
-    </div>
-  {% endif %}
 </div>
 
   <div class="author__content">
@@ -53,6 +46,9 @@
       {% endif %}      
       {% if author.googlescholar %}
         <li><a href="{{ author.googlescholar }}"><i class="ai ai-google-scholar ai-fw icon-pad-right"></i>Google Scholar</a></li>
+      {% endif %}
+      {% if page.home_language_switcher %}
+        <li><a href="{{ '/files/CV_1208.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-fw fa-file-pdf icon-pad-right" aria-hidden="true"></i>CV</a></li>
       {% endif %}
       {% if author.semantic %}
         <li><a href="{{ author.semantic }}"><i class="ai ai-semantic-scholar ai-fw icon-pad-right"></i>Semantic Scholar</a></li>

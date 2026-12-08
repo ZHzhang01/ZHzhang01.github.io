@@ -277,44 +277,6 @@ html[data-home-lang="en"] .home-language-panel[data-lang="en"] {
   line-height: 1.55;
 }
 
-.author__cv-link-wrap {
-  margin: 0.65rem 0 0.2rem;
-  text-align: center;
-}
-
-.author__cv-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  min-width: 4.5rem;
-  padding: 0.42rem 0.8rem;
-  border: 1px solid #0b3d91;
-  border-radius: 999px;
-  color: #fff !important;
-  background: #0b3d91;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none !important;
-  box-shadow: 0 3px 10px rgba(11, 61, 145, 0.18);
-  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
-}
-
-.author__cv-button:hover,
-.author__cv-button:focus {
-  color: #fff !important;
-  background: #082f73;
-  box-shadow: 0 5px 14px rgba(11, 61, 145, 0.28);
-  transform: translateY(-1px);
-}
-
-.author__cv-button:focus-visible {
-  outline: 3px solid rgba(11, 61, 145, 0.28);
-  outline-offset: 2px;
-}
-
 .recruitment-card {
   margin: 1.4rem 0 1.75rem;
   padding: 1.15rem 1.25rem;
