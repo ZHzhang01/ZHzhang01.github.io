@@ -529,7 +529,7 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
 
 ## 学术服务
 
-- **审稿人：** ICML、NeurIPS、ICLR、AISTATS、UAI、AAAI、ACM Transactions on Information Systems（TOIS）、IEEE Transactions on Mobile Computing（TMC）、Journal of Machine Learning Research（JMLR）、Journal of the Royal Statistical Society: Series B（JRSSB）、Journal of the American Statistical Association（JASA）、Electronic Journal of Statistics（EJS）、Journal of Computational and Graphical Statistics（JCGS）
+- **审稿人：** ICML、NeurIPS、ICLR、AISTATS、UAI、AAAI、ACM Transactions on Information Systems（TOIS）、IEEE Transactions on Mobile Computing（TMC）、IEEE Transactions on Pattern Analysis and Machine Intelligence（TPAMI）、Journal of Machine Learning Research（JMLR）、Journal of the Royal Statistical Society: Series B（JRSSB）、Journal of the American Statistical Association（JASA）、Electronic Journal of Statistics（EJS）、Journal of Computational and Graphical Statistics（JCGS）
 - **客座编辑：** *Entropy*（中科院 1 区）特刊“**Recent Advances in Causal Machine Learning and Large Language Models**”
 - **领域主席：** AAAI 2025，Artificial Intelligence with Causal Techniques（AICT）方向
 - **分会场主席：** Causality and Machine Learning，Tsinghua Sanya International Mathematics Forum（TSIMF）2026
@@ -629,7 +629,7 @@ Gold Medal, 2018 Chinese Undergraduate Mathematics Competition Final (CMC; Top 1
 
 ## Academic Service
 
-- **Reviewer:** ICML, NeurIPS, ICLR, AISTATS, UAI, AAAI, ACM Transactions on Information Systems (TOIS), IEEE Transactions on Mobile Computing (TMC), Journal of Machine Learning Research (JMLR), Journal of the Royal Statistical Society: Series B (JRSSB), Journal of the American Statistical Association (JASA), Electronic Journal of Statistics (EJS), and Journal of Computational and Graphical Statistics (JCGS)
+- **Reviewer:** ICML, NeurIPS, ICLR, AISTATS, UAI, AAAI, ACM Transactions on Information Systems (TOIS), IEEE Transactions on Mobile Computing (TMC), IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), Journal of Machine Learning Research (JMLR), Journal of the Royal Statistical Society: Series B (JRSSB), Journal of the American Statistical Association (JASA), Electronic Journal of Statistics (EJS), and Journal of Computational and Graphical Statistics (JCGS)
 - **Guest Editor:** *Entropy* (CAS Tier 1) Special Issue “**Recent Advances in Causal Machine Learning and Large Language Models**”
 - **Area Chair:** AAAI 2025, Artificial Intelligence with Causal Techniques (AICT) track
 - **Session Chair:** Causality and Machine Learning, Tsinghua Sanya International Mathematics Forum (TSIMF) 2026
