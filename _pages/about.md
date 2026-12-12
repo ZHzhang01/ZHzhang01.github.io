@@ -514,10 +514,10 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
 
 **为推进上述目标，实验室以统计基础模型为主线，围绕以下四个方向开展研究：**
 
-1. **统计决策基础：模型应当学会什么？** 研究识别、估计、推断与决策之间的基本关系，刻画有限数据和弱假设下学习与决策的可达边界。结合对偶理论、极小极大分析和 Lean 形式化证明，检验统计方法与基础模型是否保留决策所需的信息，并构建因果推断基准。
-2. **因果实验智能：如何从实验中形成可复用知识？** 将不同实验中的处理、结果、情境与效应组织为可组合、可比较的因果结构，识别结论冲突与部分识别区域，并以桥接实验补充关键信息。由此支持跨实验的证据整合、知识更新与科学发现。
-3. **序贯策略智能：下一步应当做什么？** 研究实验、反馈与决策构成的闭环，连接在线实验、Bandit、强化学习、多智能体系统与网络控制。在不确定性、资源约束和相互干扰下学习可迁移策略，控制长期遗憾与决策风险。
-4. **开源统计智能生态：如何让模型能力可验证、可复用？** 建设面向统计与因果任务的 PFN 基础模型、全流程推断基准和 Lean4Statistics 等开源工具，覆盖估计、不确定性量化、因果推断、实验设计与统计决策。RCT 与观察数据融合、推荐系统、平台机制和网络实验等问题将作为方法检验与迭代的真实场景。
+1. **统计决策基础：模型应当学会什么？** 研究数据与决策之间的基本关系，回答在数据有限、假设较弱时，模型能够学到什么，又能据此作出怎样的决策。围绕这一问题，我们建立可检验的理论和验证工具，判断统计方法与基础模型是否保留了决策真正需要的信息。
+2. **因果实验智能：如何从实验中形成可复用知识？** 将不同实验的证据组织成可以比较和衔接的知识，发现结论之间的冲突与信息缺口，并通过新的实验补充关键信息，使模型能够持续整合证据、更新认识并支持科学发现。
+3. **序贯策略智能：下一步应当做什么？** 研究实验、反馈与决策构成的连续循环。在资源有限、环境变化和个体相互影响的条件下，让模型随着新证据调整策略，同时兼顾长期收益与决策风险。
+4. **开源统计智能生态：如何让模型能力可验证、可复用？** 建设开放的基础模型、评测平台和验证工具，使模型能力可以被复现、比较和持续改进；同时以真实问题检验这些方法，推动理论、工具与实践相互迭代。
 
 ![统计选择理论与 PFN 因果流程](/images/causal_inference_pipeline.png)
 
@@ -616,10 +616,10 @@ In this progression, Step 1 focuses on more flexible structural assumptions at t
 
 **To advance this agenda, the lab uses statistical foundation models as its organizing theme and pursues four research directions:**
 
-1. **Statistical foundations for decision-making: What should a model learn?** We study the relationships among identification, estimation, inference, and decision-making, and characterize attainable learning and decision boundaries under limited data and weak assumptions. Using duality theory, minimax analysis, and formal verification in Lean, we test whether statistical methods and foundation models retain the information required for valid decisions and develop benchmarks for causal inference.
-2. **Causal experimental intelligence: How can experiments produce reusable knowledge?** We organize treatments, outcomes, contexts, and effects from different experiments into causal structures that can be composed and compared. We identify conflicting conclusions and partially identified regions, then use bridge experiments to obtain the missing information needed for evidence synthesis, knowledge updating, and scientific discovery across experiments.
-3. **Sequential policy intelligence: What should we do next?** We study the closed loop formed by experiments, feedback, and decisions, connecting online experimentation, bandits, reinforcement learning, multi-agent systems, and network control. Under uncertainty, resource constraints, and interference, we learn transferable policies while controlling long-run regret and decision risk.
-4. **Open-source statistical intelligence: How can model capabilities be verified and reused?** We develop PFN foundation models, full-pipeline inference benchmarks, and open-source tools such as Lean4Statistics for statistical and causal tasks. These resources cover estimation, uncertainty quantification, causal inference, experimental design, and statistical decision-making. Problems involving integrated randomized and observational data, recommender systems, platform mechanisms, and network experiments provide real-world settings for testing and refining the methods.
+1. **Statistical foundations for decision-making: What should a model learn?** We study the relationship between data and decisions, asking what a model can learn from limited data under weak assumptions and which decisions that knowledge can support. We develop testable theory and verification tools to determine whether statistical methods and foundation models retain the information a decision actually needs.
+2. **Causal experimental intelligence: How can experiments produce reusable knowledge?** We organize evidence from different experiments into knowledge that can be compared and connected. By locating conflicts and gaps and designing new experiments to fill them, we enable models to integrate evidence, update knowledge, and support scientific discovery.
+3. **Sequential policy intelligence: What should we do next?** We study the continuing cycle of experimentation, feedback, and decision-making. Our goal is to help models adjust their strategies as new evidence arrives while balancing long-term gains and decision risk in changing environments with limited resources and interacting individuals.
+4. **Open-source statistical intelligence: How can model capabilities be verified and reused?** We build open foundation models, evaluation platforms, and verification tools so that model capabilities can be reproduced, compared, and improved over time. Real-world problems provide a testing ground for these methods and keep theory, tools, and practice evolving together.
 
 ![Statistical choice theory and PFN-based causal pipeline](/images/causal_inference_pipeline.png)
 
