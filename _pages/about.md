@@ -512,12 +512,13 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
 
 在这一递进路线中，第 1 步关注输入层面更宽松的结构假设；第 2 步聚焦算法层面精准且高效的识别—估计机制；第 3—4 步主要面向输出层面复杂且贴近现实的决策与推断任务。
 
-**为推进上述目标，实验室以统计基础模型为主线，围绕以下四个方向开展研究：**
+主要从事人工智能基础理论、因果推断与统计基础模型研究，致力于将统计学的推断、实验设计与决策理论转化为下一代人工智能基础模型的核心能力。
 
-1. **统计决策基础：模型应当学会什么？** 研究数据与决策之间的基本关系，回答在数据有限、假设较弱时，模型能够学到什么，又能据此作出怎样的决策。围绕这一问题，我们建立可检验的理论和验证工具，判断统计方法与基础模型是否保留了决策真正需要的信息。
-2. **因果实验智能：如何从实验中形成可复用知识？** 将不同实验的证据组织成可以比较和衔接的知识，发现结论之间的冲突与信息缺口，并通过新的实验补充关键信息，使模型能够持续整合证据、更新认识并支持科学发现。
-3. **序贯策略智能：下一步应当做什么？** 研究实验、反馈与决策构成的连续循环。在资源有限、环境变化和个体相互影响的条件下，让模型随着新证据调整策略，同时兼顾长期收益与决策风险。
-4. **开源统计智能生态：如何让模型能力可验证、可复用？** 建设开放的基础模型、评测平台和验证工具，使模型能力可以被复现、比较和持续改进；同时以真实问题检验这些方法，推动理论、工具与实践相互迭代。
+**重点围绕三个方向开展研究：**
+
+1. **统计与因果基础模型：** 研究基于上下文学习的通用统计推断、因果推理及跨场景泛化；
+2. **可信人工智能：** 研究复杂环境下模型的可靠性、不确定性量化及统计性能极限，构建开放的基础模型评测与验证体系；
+3. **科学智能与自主决策：** 研究自动化实验设计、序贯决策及科学智能体的持续学习机制，推动人工智能从关联预测走向因果推理、主动实验与科学发现，并探索其在生命科学、智能交通等领域的交叉应用。
 
 ![统计选择理论与 PFN 因果流程](/images/causal_inference_pipeline.png)
 
@@ -614,12 +615,13 @@ I am now working on statistical foundation models.
 
 In this progression, Step 1 focuses on more flexible structural assumptions at the input level; Step 2 develops precise and efficient identification–estimation mechanisms at the algorithmic level; and Steps 3–4 address complex, realistic decision and inference tasks at the output level.
 
-**To advance this agenda, the lab uses statistical foundation models as its organizing theme and pursues four research directions:**
+My research focuses on the theoretical foundations of artificial intelligence, causal inference, and statistical foundation models, with the goal of making statistical inference, experimental design, and decision theory core capabilities of next-generation AI foundation models.
 
-1. **Statistical foundations for decision-making: What should a model learn?** We study the relationship between data and decisions, asking what a model can learn from limited data under weak assumptions and which decisions that knowledge can support. We develop testable theory and verification tools to determine whether statistical methods and foundation models retain the information a decision actually needs.
-2. **Causal experimental intelligence: How can experiments produce reusable knowledge?** We organize evidence from different experiments into knowledge that can be compared and connected. By locating conflicts and gaps and designing new experiments to fill them, we enable models to integrate evidence, update knowledge, and support scientific discovery.
-3. **Sequential policy intelligence: What should we do next?** We study the continuing cycle of experimentation, feedback, and decision-making. Our goal is to help models adjust their strategies as new evidence arrives while balancing long-term gains and decision risk in changing environments with limited resources and interacting individuals.
-4. **Open-source statistical intelligence: How can model capabilities be verified and reused?** We build open foundation models, evaluation platforms, and verification tools so that model capabilities can be reproduced, compared, and improved over time. Real-world problems provide a testing ground for these methods and keep theory, tools, and practice evolving together.
+**I pursue three main research directions:**
+
+1. **Statistical and causal foundation models:** General-purpose statistical inference, causal reasoning, and generalization across settings through in-context learning;
+2. **Trustworthy artificial intelligence:** Model reliability, uncertainty quantification, and statistical performance limits in complex environments, together with an open evaluation and verification framework for foundation models;
+3. **AI for science and autonomous decision-making:** Automated experimental design, sequential decision-making, and continual learning for scientific agents, advancing AI from associational prediction toward causal reasoning, active experimentation, and scientific discovery, with interdisciplinary applications in life sciences and intelligent transportation.
 
 ![Statistical choice theory and PFN-based causal pipeline](/images/causal_inference_pipeline.png)
 
