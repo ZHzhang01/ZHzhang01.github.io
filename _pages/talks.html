@@ -46,90 +46,426 @@ author_profile: true
 </ul>
 
 <h2>I also sincerely appreciate the invitation to give the talk:</h2>
-<ul>
+
+<style>
+#invited-talks {
+  --axis: #b7cde0;
+  --dot: #20598c;
+  --marker: #a1372a;
+  --highlight: #fff3e8;
+  --muted: #596a7a;
+  --step: 26px;
+  --talk-top: 86px;
+  scroll-margin-top: calc(var(--talk-top) + 52px);
+  --date-width: 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(16px, 2.4vw, 38px);
+}
+html[data-theme="dark"] #invited-talks {
+  --axis: #496987;
+  --dot: #8cc4fa;
+  --marker: #ffac87;
+  --highlight: #432f27;
+  --muted: #b7c6d6;
+}
+#invited-talks .invited-list {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding-left: 1.35em;
+  overflow-wrap: anywhere;
+}
+.invited-list > li { margin-bottom: 1em; }
+.talk-event {
+  display: block;
+  scroll-margin-top: calc(var(--talk-top) + clamp(80px, 18vh, 165px));
+  border-radius: 3px;
+}
+.talk-event time { font-variant-numeric: tabular-nums; }
+.talk-event:target, .talk-event.is-preview {
+  background: var(--highlight);
+  box-shadow: -3px 0 var(--marker);
+}
+.talk-event:target time, .talk-event.is-preview time { color: var(--marker); }
+
+#talk-timeline {
+  grid-area: 1 / 2;
+  position: sticky;
+  top: var(--talk-top);
+  z-index: 4;
+  width: clamp(228px, 17vw, 248px);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#timeline-panel { background: var(--global-bg-color); }
+.timeline-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  margin: 0 4px 8px 0;
+  border-bottom: 1px solid var(--axis);
+}
+.timeline-heading strong { font-size: 17px; }
+#talk-count { font-size: 13px; color: var(--muted); }
+#timeline-months {
+  max-height: calc(100vh - var(--talk-top) - 60px);
+  max-height: calc(100dvh - var(--talk-top) - 60px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--axis) transparent;
+}
+.timeline-month {
+  display: grid;
+  grid-template-columns: var(--date-width) 1fr;
+  position: relative;
+  align-items: start;
+  padding-top: var(--break, 0px);
+}
+.timeline-month.new-year { --break: 10px; }
+.timeline-month::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--date-width) + var(--step) / 2 - 1px);
+  width: 2px;
+  top: 0;
+  bottom: 0;
+  background: var(--axis);
+}
+.timeline-month:first-child::before { top: calc(var(--step) / 2); }
+.timeline-month:last-child::before { height: calc(var(--break, 0px) + var(--step) / 2); }
+.timeline-month > time {
+  line-height: var(--step);
+  font-size: 14px;
+  text-align: right;
+  padding-right: 9px;
+  color: var(--muted);
+}
+.timeline-month.new-year > time, .timeline-month:first-child > time {
+  color: var(--global-text-color);
+  font-weight: 700;
+}
+.timeline-points { display: flex; flex-wrap: wrap; }
+#talk-timeline .timeline-dot {
+  display: grid;
+  place-items: center;
+  width: var(--step);
+  height: var(--step);
+  position: relative;
+  border-radius: 50%;
+  text-decoration: none;
+}
+.timeline-dot::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 0 2px var(--global-bg-color);
+}
+.timeline-dot:focus-visible::after,
+.timeline-dot[aria-current]::after, .timeline-dot.is-preview::after {
+  background: var(--marker);
+  box-shadow: 0 0 0 2px var(--global-bg-color), 0 0 0 4px var(--marker);
+}
+#talk-preview {
+  position: absolute;
+  right: calc(100% + 10px);
+  width: min(350px, 40vw);
+  padding: 12px 15px;
+  color: var(--global-text-color);
+  background: var(--global-bg-color);
+  border: 1px solid var(--axis);
+  border-radius: 6px;
+  box-shadow: 0 5px 20px rgba(15, 40, 66, .13);
+  line-height: 1.45;
+  pointer-events: none;
+}
+#talk-preview strong { display: block; margin-bottom: 5px; color: var(--dot); }
+#timeline-toggle { display: none; }
+@media (min-width: 760px) {
+  #invited-talks {
+    --step: clamp(24px, (100dvh - var(--talk-top) - 110px) / var(--month-count, 1), 28px);
+  }
+}
+@media (max-width: 759px) {
+  /* Keep the open panel above the footer at the end of the list. */
+  #main { position: relative; z-index: 1; }
+  #invited-talks { display: block; --step: 36px; }
+  #talk-timeline {
+    top: calc(var(--talk-top) - 12px);
+    scroll-margin-top: var(--talk-top);
+    width: 100%;
+    padding: 5px 0;
+    margin-bottom: 6px;
+    background: var(--global-bg-color);
+  }
+  #timeline-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    padding: 8px 12px;
+    color: var(--dot);
+    background: var(--global-bg-color);
+    border: 1px solid var(--axis);
+    border-radius: 5px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #timeline-panel {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    width: min(290px, 100vw - 32px);
+    padding: 12px;
+    border: 1px solid var(--axis);
+    border-radius: 6px;
+    box-shadow: 0 5px 22px rgba(15, 40, 66, .14);
+  }
+  #timeline-months {
+    max-height: calc(100vh - var(--talk-top) - 123px);
+    max-height: calc(100dvh - var(--talk-top) - 123px);
+    overscroll-behavior: contain;
+  }
+  #timeline-toggle[aria-expanded="false"] + #timeline-panel, #talk-preview { display: none; }
+  .talk-event { scroll-margin-top: calc(var(--talk-top) + 120px); }
+}
+@media print {
+  #talk-timeline { display: none; }
+  #invited-talks { display: block; }
+}
+</style>
+
+<div id="invited-talks">
+  <aside id="talk-timeline" aria-label="Invited talk timeline" hidden>
+    <button type="button" id="timeline-toggle" aria-controls="timeline-panel" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M3 2h1v12H3zM7 2h8v1H7zm0 5.5h8v1H7zM7 13h8v1H7z"/>
+        <circle cx="3.5" cy="2.5" r="2"/><circle cx="3.5" cy="8" r="2"/><circle cx="3.5" cy="13.5" r="2"/>
+      </svg>
+      Timeline
+    </button>
+    <div id="timeline-panel">
+      <div class="timeline-heading"><strong>Timeline</strong><span id="talk-count"></span></div>
+      <nav id="timeline-months" aria-label="Jump to a talk by month"></nav>
+    </div>
+    <div id="talk-preview" aria-hidden="true" hidden></div>
+  </aside>
+
+<!-- One talk-event per venue. The timeline groups these entries by month. -->
+<ul class="invited-list">
   <li>
-    <strong>AI 赋能统计，数据驱动发展</strong><br>
-    2026.12, Talk at “携手东盟”统计研讨活动 (hosted by Professor <strong><em>Xu Liu</em></strong>)<br>
-    2026.12, Talk at 中国—东盟统计学院、大数据与人工智能学院 (hosted by Professor <strong><em>Ming Weng</em></strong>)
+    <strong>AI 赋能统计，数据驱动发展</strong>
+    <span class="talk-event" id="talk-202612-asean-seminar"><time datetime="2026-12">2026.12</time>, Talk at “携手东盟”统计研讨活动 (hosted by Professor <strong><em>Xu Liu</em></strong>)</span>
+    <span class="talk-event" id="talk-202612-asean-institute"><time datetime="2026-12">2026.12</time>, Talk at 中国—东盟统计学院、大数据与人工智能学院 (hosted by Professor <strong><em>Ming Weng</em></strong>)</span>
   </li>
   <li>
-    <strong>因果统计与基础模型研究</strong><br>
-    2026.11, Talk at 上海财经大学人工智能与统计学交叉研究研讨会 (hosted by Professor <strong><em>Fan Zhou</em></strong>)
+    <strong>因果统计与基础模型研究</strong>
+    <span class="talk-event" id="talk-202611-sufe-workshop"><time datetime="2026-11">2026.11</time>, Talk at 上海财经大学人工智能与统计学交叉研究研讨会 (hosted by Professor <strong><em>Fan Zhou</em></strong>)</span>
   </li>
   <li>
-    <strong>Statistical Inference for Tabular Foundation Model and Its Application in Causality and Experimental Design</strong><br>
-    2027.01, Talk at 天元数学国际交流中心（昆明宜良） (hosted by Professor <strong><em>Zijian Guo</em></strong>)<br>
-    2027.01, Talk at Sanya Causal Workshop 2027 (hosted by Professor <strong><em>Yuhao Wang</em></strong>)<br>
-    2026.12, Talk at 南京大学 (hosted by Professor <strong><em>Tianzuo Wang</em></strong>)<br>
-    2026.12, Talk at 北京大学 (hosted by Professor <strong><em>Xiaohua Zhou</em></strong>)<br>
-    2026.12, Talk at 狗熊会 (hosted by Professor <strong><em>Chengchun Shi</em></strong>)<br>
-    2026.11, Talk at 南方科技大学 (hosted by Professor <strong><em>Fang Kong</em></strong>)<br>
-    2026.11, Talk at 香港理工大学 (hosted by Professor <strong><em>Jian Huang</em></strong>)
+    <strong>Statistical Inference for Tabular Foundation Model and Its Application in Causality and Experimental Design</strong>
+    <span class="talk-event" id="talk-202701-tianyuan"><time datetime="2027-01">2027.01</time>, Talk at 天元数学国际交流中心（昆明宜良） (hosted by Professor <strong><em>Zijian Guo</em></strong>)</span>
+    <span class="talk-event" id="talk-202701-sanya"><time datetime="2027-01">2027.01</time>, Talk at Sanya Causal Workshop 2027 (hosted by Professor <strong><em>Yuhao Wang</em></strong>)</span>
+    <span class="talk-event" id="talk-202612-nju"><time datetime="2026-12">2026.12</time>, Talk at 南京大学 (hosted by Professor <strong><em>Tianzuo Wang</em></strong>)</span>
+    <span class="talk-event" id="talk-202612-pku"><time datetime="2026-12">2026.12</time>, Talk at 北京大学 (hosted by Professor <strong><em>Xiaohua Zhou</em></strong>)</span>
+    <span class="talk-event" id="talk-202612-bear-talk"><time datetime="2026-12">2026.12</time>, Talk at 狗熊会 (hosted by Professor <strong><em>Chengchun Shi</em></strong>)</span>
+    <span class="talk-event" id="talk-202611-sustech"><time datetime="2026-11">2026.11</time>, Talk at 南方科技大学 (hosted by Professor <strong><em>Fang Kong</em></strong>)</span>
+    <span class="talk-event" id="talk-202611-polyu"><time datetime="2026-11">2026.11</time>, Talk at 香港理工大学 (hosted by Professor <strong><em>Jian Huang</em></strong>)</span>
   </li>
   <li>
-    <strong>Causal Tabular Foundation Model: Statistical Foundations for Causal Tabular Pretraining</strong><br>
-    2027.07, Talk at JCSDS 2027 统计与数据科学联合会议 (hosted by Professor <strong><em>Ting Li</em></strong>)<br>
-    2027.06, Talk at ICSA China Conference (hosted by Professor <strong><em>Yuhao Wang</em></strong>)<br>
-    2027.01, Talk at POMSHK (hosted by Professor <strong><em>Nian Si</em></strong>)<br>
-    2026.11, Talk at 第三届数学与人工智能科学大会 (hosted by Professor <strong><em>Yifan Sun</em></strong>)<br>
-    2026.11, Talk at 统计学及相关学科交叉创新与未来发展研讨会暨青年博士学术论坛会议 (hosted by Professor <strong><em>Ting Li</em></strong>)<br>
-    2026.10, Talk at 华东师范大学 (hosted by Professor <strong><em>Yingying Zhang</em></strong>)
+    <strong>Causal Tabular Foundation Model: Statistical Foundations for Causal Tabular Pretraining</strong>
+    <span class="talk-event" id="talk-202707-jcsds"><time datetime="2027-07">2027.07</time>, Talk at JCSDS 2027 统计与数据科学联合会议 (hosted by Professor <strong><em>Ting Li</em></strong>)</span>
+    <span class="talk-event" id="talk-202706-icsa"><time datetime="2027-06">2027.06</time>, Talk at ICSA China Conference (hosted by Professor <strong><em>Yuhao Wang</em></strong>)</span>
+    <span class="talk-event" id="talk-202701-pomshk"><time datetime="2027-01">2027.01</time>, Talk at POMSHK (hosted by Professor <strong><em>Nian Si</em></strong>)</span>
+    <span class="talk-event" id="talk-202611-math-ai"><time datetime="2026-11">2026.11</time>, Talk at 第三届数学与人工智能科学大会 (hosted by Professor <strong><em>Yifan Sun</em></strong>)</span>
+    <span class="talk-event" id="talk-202611-young-scholars"><time datetime="2026-11">2026.11</time>, Talk at 统计学及相关学科交叉创新与未来发展研讨会暨青年博士学术论坛会议 (hosted by Professor <strong><em>Ting Li</em></strong>)</span>
+    <span class="talk-event" id="talk-202610-ecnu"><time datetime="2026-10">2026.10</time>, Talk at 华东师范大学 (hosted by Professor <strong><em>Yingying Zhang</em></strong>)</span>
   </li>
   <li>
-    <strong>Causal Learning Beyond Overlap: Complex Treatments, Adaptive Experiments, and Reliable AI Decisions (8 ICML papers of CAUSAL Lab)</strong><br>
-    2026.06, Talk at AI Time (by students)
+    <strong>Causal Learning Beyond Overlap: Complex Treatments, Adaptive Experiments, and Reliable AI Decisions (8 ICML papers of CAUSAL Lab)</strong>
+    <span class="talk-event" id="talk-202606-ai-time"><time datetime="2026-06">2026.06</time>, Talk at AI Time (by students)</span>
   </li>
   <li>
-    <strong>From Subsampling to Causal Policy Learning</strong><br>
-    2026.08, Talk at Statistical AI Workshop, 清华三亚国际数学论坛 (TSIMF)<br>
-    2026.07, Talk at 北京工商大学 (hosted by Professor <strong><em>Peng Wu</em></strong>, Professor <strong><em>Zhi Geng</em></strong>)<br>
-    2026.07, Talk at 中国现场统计研究会因果推断分会第二届会员代表大会暨2026年学术年会会议<br>
-    2026.07, Talk at PCIC 泛太平洋因果大会<br>
-    2026.07, Talk at JCSDS 统计与数据科学联合会议<br>
-    2026.06, Talk at COLT 2026<br>
-    2026.06, Talk at ICSA China Conference<br>
-    2026.05, Talk at 北京邮电大学 (hosted by Professor <strong><em>Miaomiao Su</em></strong>)
+    <strong>From Subsampling to Causal Policy Learning</strong>
+    <span class="talk-event" id="talk-202608-tsimf"><time datetime="2026-08">2026.08</time>, Talk at Statistical AI Workshop, 清华三亚国际数学论坛 (TSIMF)</span>
+    <span class="talk-event" id="talk-202607-btbu"><time datetime="2026-07">2026.07</time>, Talk at 北京工商大学 (hosted by Professor <strong><em>Peng Wu</em></strong>, Professor <strong><em>Zhi Geng</em></strong>)</span>
+    <span class="talk-event" id="talk-202607-caas"><time datetime="2026-07">2026.07</time>, Talk at 中国现场统计研究会因果推断分会第二届会员代表大会暨2026年学术年会会议</span>
+    <span class="talk-event" id="talk-202607-pcic"><time datetime="2026-07">2026.07</time>, Talk at PCIC 泛太平洋因果大会</span>
+    <span class="talk-event" id="talk-202607-jcsds"><time datetime="2026-07">2026.07</time>, Talk at JCSDS 统计与数据科学联合会议</span>
+    <span class="talk-event" id="talk-202606-colt"><time datetime="2026-06">2026.06</time>, Talk at COLT 2026</span>
+    <span class="talk-event" id="talk-202606-icsa"><time datetime="2026-06">2026.06</time>, Talk at ICSA China Conference</span>
+    <span class="talk-event" id="talk-202605-bupt"><time datetime="2026-05">2026.05</time>, Talk at 北京邮电大学 (hosted by Professor <strong><em>Miaomiao Su</em></strong>)</span>
   </li>
   <li>
-    <strong>Optimal Transport in Partial Identification Under High Dimension</strong><br>
-    2026.04, Talk at 中国现场统计研究会高维数据统计分会
+    <strong>Optimal Transport in Partial Identification Under High Dimension</strong>
+    <span class="talk-event" id="talk-202604-high-dimensional"><time datetime="2026-04">2026.04</time>, Talk at 中国现场统计研究会高维数据统计分会</span>
   </li>
   <li>
-    <strong>Topology-Informed Online Experimental Design under Network Interference</strong><br>
-    2026.02, Talk at 香港科技大学 (hosted by Professor <strong><em>Dong Xia</em></strong>)<br>
-    2026.01, Talk at 南方科技大学 (hosted by Professor <strong><em>Fang Kong</em></strong>)<br>
-    2026.01, Talk at POMSHK (hosted by Professor <strong><em>Hanzhang Qin</em></strong>)<br>
-    2025.11, Talk at The London School of Economics and Political Science (hosted by Professor <strong><em>Chengchun Shi</em></strong>)
+    <strong>Topology-Informed Online Experimental Design under Network Interference</strong>
+    <span class="talk-event" id="talk-202602-hkust"><time datetime="2026-02">2026.02</time>, Talk at 香港科技大学 (hosted by Professor <strong><em>Dong Xia</em></strong>)</span>
+    <span class="talk-event" id="talk-202601-sustech"><time datetime="2026-01">2026.01</time>, Talk at 南方科技大学 (hosted by Professor <strong><em>Fang Kong</em></strong>)</span>
+    <span class="talk-event" id="talk-202601-pomshk"><time datetime="2026-01">2026.01</time>, Talk at POMSHK (hosted by Professor <strong><em>Hanzhang Qin</em></strong>)</span>
+    <span class="talk-event" id="talk-202511-lse"><time datetime="2025-11">2025.11</time>, Talk at The London School of Economics and Political Science (hosted by Professor <strong><em>Chengchun Shi</em></strong>)</span>
   </li>
   <li>
-    <strong>Online Experiment Design under Interference Estimation-Regret Tradeoff</strong><br>
-    2025.04, Talk at 第十届全国统计论坛<br>
-    2025.01, Talk at 上海交通大学 John Hopcroft Center (hosted by Professor <strong><em>Shuai Li</em></strong>)
+    <strong>Online Experiment Design under Interference Estimation-Regret Tradeoff</strong>
+    <span class="talk-event" id="talk-202504-statistics-forum"><time datetime="2025-04">2025.04</time>, Talk at 第十届全国统计论坛</span>
+    <span class="talk-event" id="talk-202501-sjtu-design"><time datetime="2025-01">2025.01</time>, Talk at 上海交通大学 John Hopcroft Center (hosted by Professor <strong><em>Shuai Li</em></strong>)</span>
   </li>
   <li>
-    <strong>Adjusting Auxiliary Variables Under Approximate Neighborhood Interference</strong><br>
-    2025.06, Talk at 狗熊会<br>
-    2025.04, Talk at 清华大学
+    <strong>Adjusting Auxiliary Variables Under Approximate Neighborhood Interference</strong>
+    <span class="talk-event" id="talk-202506-bear-talk-adjustment"><time datetime="2025-06">2025.06</time>, Talk at 狗熊会</span>
+    <span class="talk-event" id="talk-202504-tsinghua"><time datetime="2025-04">2025.04</time>, Talk at 清华大学</span>
   </li>
   <li>
-    <strong>A Systematic ML Framework for Causality</strong><br>
-    2025.03, Talk at 国防科技大学<br>
-    2025.03, Talk at 山东大学<br>
-    2025.03, Talk at 上海财经大学<br>
-    2025.03, Talk at 西安交通大学<br>
-    2025.02, Talk at 国防科技大学<br>
-    2024.11, Talk at 第十三届全国概率统计会议<br>
-    2024.11, Talk at 北京大学 (hosted by Professor <strong><em>Zhouchen Lin</em></strong>)
+    <strong>A Systematic ML Framework for Causality</strong>
+    <span class="talk-event" id="talk-202503-nudt"><time datetime="2025-03">2025.03</time>, Talk at 国防科技大学</span>
+    <span class="talk-event" id="talk-202503-sdu"><time datetime="2025-03">2025.03</time>, Talk at 山东大学</span>
+    <span class="talk-event" id="talk-202503-sufe"><time datetime="2025-03">2025.03</time>, Talk at 上海财经大学</span>
+    <span class="talk-event" id="talk-202503-xjtu"><time datetime="2025-03">2025.03</time>, Talk at 西安交通大学</span>
+    <span class="talk-event" id="talk-202502-nudt"><time datetime="2025-02">2025.02</time>, Talk at 国防科技大学</span>
+    <span class="talk-event" id="talk-202411-probability"><time datetime="2024-11">2024.11</time>, Talk at 第十三届全国概率统计会议</span>
+    <span class="talk-event" id="talk-202411-pku"><time datetime="2024-11">2024.11</time>, Talk at 北京大学 (hosted by Professor <strong><em>Zhouchen Lin</em></strong>)</span>
   </li>
   <li>
-    <strong>Tight Partial Identification of Causal Effects</strong><br>
-    2025.06, Talk at 狗熊会<br>
-    2025.01, Talk at 上海交通大学 John Hopcroft Center (hosted by Professor <strong><em>Shuai Li</em></strong>)<br>
-    2024.12, Talk at 清华大学 Yao Class Graduate Forum<br>
-    2024.06, Talk at AI Time
+    <strong>Tight Partial Identification of Causal Effects</strong>
+    <span class="talk-event" id="talk-202506-bear-talk-bounds"><time datetime="2025-06">2025.06</time>, Talk at 狗熊会</span>
+    <span class="talk-event" id="talk-202501-sjtu-bounds"><time datetime="2025-01">2025.01</time>, Talk at 上海交通大学 John Hopcroft Center (hosted by Professor <strong><em>Shuai Li</em></strong>)</span>
+    <span class="talk-event" id="talk-202412-yao-forum"><time datetime="2024-12">2024.12</time>, Talk at 清华大学 Yao Class Graduate Forum</span>
+    <span class="talk-event" id="talk-202406-ai-time"><time datetime="2024-06">2024.06</time>, Talk at AI Time</span>
   </li>
   <li>
-    <strong>Conceptual Mathematics, Article VI</strong><br>
-    2022.11, Talk at 清华大学 FODS Seminar
+    <strong>Conceptual Mathematics, Article VI</strong>
+    <span class="talk-event" id="talk-202211-fods"><time datetime="2022-11">2022.11</time>, Talk at 清华大学 FODS Seminar</span>
   </li>
 </ul>
+</div>
+
+<script>
+(function () {
+  const section = document.getElementById("invited-talks");
+  const sidebar = document.getElementById("talk-timeline");
+  const toggle = document.getElementById("timeline-toggle");
+  const months = document.getElementById("timeline-months");
+  const preview = document.getElementById("talk-preview");
+  const mobile = window.matchMedia("(max-width: 759px)");
+  const rows = new Map();
+  const dots = new Map();
+
+  const masthead = document.querySelector(".masthead");
+  function alignTimeline() {
+    section.style.setProperty("--talk-top", (masthead.offsetHeight + 12) + "px");
+  }
+  if (masthead) {
+    alignTimeline();
+    if ("ResizeObserver" in window) new ResizeObserver(alignTimeline).observe(masthead);
+  }
+
+  function hidePreview() {
+    preview.hidden = true;
+    section.querySelectorAll(".is-preview").forEach(el => el.classList.remove("is-preview"));
+  }
+
+  function showPreview(dot, talk, title) {
+    if (mobile.matches || dot.classList.contains("is-preview")) return;
+    hidePreview();
+    dot.classList.add("is-preview");
+    talk.classList.add("is-preview");
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+    preview.replaceChildren(heading, talk.textContent);
+    preview.hidden = false;
+    const pos = dot.getBoundingClientRect();
+    const top = pos.top + (pos.height - preview.offsetHeight) / 2;
+    const minTop = masthead ? masthead.offsetHeight + 4 : 78;
+    const maxTop = window.innerHeight - preview.offsetHeight - 10;
+    const y = Math.max(minTop, Math.min(top, maxTop));
+    preview.style.top = (y - sidebar.getBoundingClientRect().top) + "px";
+  }
+
+  section.querySelectorAll(".talk-event").forEach((talk, index) => {
+    const time = talk.querySelector("time");
+    if (!time) return;
+    if (!talk.id || document.getElementById(talk.id) !== talk) talk.id = "talk-entry-" + index;
+    const month = time.textContent.trim();
+    if (!rows.has(month)) rows.set(month, []);
+    rows.get(month).push(talk);
+  });
+
+  let previousYear;
+  Array.from(rows.keys()).sort().reverse().forEach(month => {
+    const row = document.createElement("div");
+    row.className = "timeline-month";
+    row.dataset.month = month;
+    const year = month.slice(0, 4);
+    if (previousYear && previousYear !== year) row.classList.add("new-year");
+    previousYear = year;
+    const points = document.createElement("div");
+    points.className = "timeline-points";
+    row.append(rows.get(month)[0].querySelector("time").cloneNode(true), points);
+
+    rows.get(month).forEach(talk => {
+      const title = talk.closest("li").querySelector("strong").textContent;
+      const dot = document.createElement("a");
+      dot.className = "timeline-dot";
+      dot.href = "#" + talk.id;
+      dot.setAttribute("aria-label", talk.textContent + " — " + title);
+      dot.addEventListener("mousemove", () => showPreview(dot, talk, title));
+      dot.addEventListener("focus", () => { if (dot.matches(":focus-visible")) showPreview(dot, talk, title); });
+      dot.addEventListener("mouseleave", hidePreview);
+      dot.addEventListener("blur", hidePreview);
+      dot.addEventListener("click", event => {
+        /* Keep native fragment navigation and bypass the site's extra scroll animation. */
+        event.stopImmediatePropagation();
+        hidePreview();
+        toggle.setAttribute("aria-expanded", "false");
+      });
+      talk.addEventListener("mousemove", () => dot.classList.add("is-preview"));
+      talk.addEventListener("mouseleave", () => dot.classList.remove("is-preview"));
+      points.append(dot);
+      dots.set(talk.id, dot);
+    });
+    months.append(row);
+  });
+
+  function markCurrent() {
+    const previous = months.querySelector("[aria-current]");
+    if (previous) previous.removeAttribute("aria-current");
+    const current = dots.get(location.hash.slice(1));
+    if (current) current.setAttribute("aria-current", "location");
+  }
+
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open && sidebar.getBoundingClientRect().top > (masthead ? masthead.offsetHeight : 70) + 12) {
+      sidebar.scrollIntoView({block: "start"});
+    }
+  });
+  document.addEventListener("click", event => {
+    if (!sidebar.contains(event.target)) toggle.setAttribute("aria-expanded", "false");
+  });
+  sidebar.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      hidePreview();
+      toggle.setAttribute("aria-expanded", "false");
+      if (mobile.matches) toggle.focus();
+    }
+  });
+  sidebar.addEventListener("focusout", event => {
+    if (!sidebar.contains(event.relatedTarget)) toggle.setAttribute("aria-expanded", "false");
+  });
+  months.addEventListener("scroll", hidePreview);
+  window.addEventListener("scroll", () => { if (!preview.hidden) hidePreview(); }, { passive: true });
+  window.addEventListener("resize", hidePreview);
+  window.addEventListener("hashchange", markCurrent);
+  document.getElementById("talk-count").textContent = dots.size + " talks";
+  section.style.setProperty("--month-count", rows.size);
+  sidebar.hidden = !dots.size;
+  markCurrent();
+}());
+</script>
