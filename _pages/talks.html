@@ -7,13 +7,13 @@ author_profile: true
 
 <h2>I am honored to organize the following conferences and workshops:</h2>
 <ul>
-  <li>
+  <li class="organized-event" id="event-sfm-2027">
     <strong>First Conference on Statistical Foundation Models (首届统计基础模型会议)</strong><br>
-    2027.01.23–24, Conference at the School of Statistics and Data Science, Shanghai University of Finance and Economics
+    <span class="event-details"><time datetime="2027-01-23">2027.01.23</time>–24, Conference at the School of Statistics and Data Science, Shanghai University of Finance and Economics</span>
   </li>
-  <li>
+  <li class="organized-event" id="event-dai-2026">
     <strong>Adaptive Decision Making: Foundations, Algorithms, and Agentic Systems</strong><br>
-    2026.11, Workshop at the 8th International Conference on Distributed Artificial Intelligence (DAI 2026), held at City University of Hong Kong
+    <span class="event-details"><time datetime="2026-11">2026.11</time>, Workshop at the 8th International Conference on Distributed Artificial Intelligence (DAI 2026), held at City University of Hong Kong</span>
   </li>
   <li>
     <strong>CAUSAL LAB-SSDS-SUFE Seminar</strong>
@@ -48,14 +48,26 @@ author_profile: true
 <h2>I also sincerely appreciate the invitation to give the talk:</h2>
 
 <style>
+#main {
+  --organized: #c32632;
+  --talk-top: 86px;
+}
+html[data-theme="dark"] #main { --organized: #ff7e87; }
+.organized-event {
+  scroll-margin-top: calc(var(--talk-top) + 44px);
+  border-radius: 3px;
+}
+.organized-event:target, .organized-event.is-preview {
+  background: color-mix(in srgb, var(--organized) 9%, var(--global-bg-color));
+  box-shadow: -3px 0 var(--organized);
+}
 #invited-talks {
   --axis: #b7cde0;
   --dot: #20598c;
-  --marker: #a1372a;
-  --highlight: #fff3e8;
+  --highlight: #edf5fc;
   --muted: #596a7a;
   --step: 26px;
-  --talk-top: 86px;
+  --slot: 24px;
   scroll-margin-top: calc(var(--talk-top) + 52px);
   --date-width: 72px;
   display: grid;
@@ -66,8 +78,7 @@ author_profile: true
 html[data-theme="dark"] #invited-talks {
   --axis: #496987;
   --dot: #8cc4fa;
-  --marker: #ffac87;
-  --highlight: #432f27;
+  --highlight: #24394b;
   --muted: #b7c6d6;
 }
 #invited-talks .invited-list {
@@ -85,16 +96,16 @@ html[data-theme="dark"] #invited-talks {
 .talk-event time { font-variant-numeric: tabular-nums; }
 .talk-event:target, .talk-event.is-preview {
   background: var(--highlight);
-  box-shadow: -3px 0 var(--marker);
+  box-shadow: -3px 0 var(--dot);
 }
-.talk-event:target time, .talk-event.is-preview time { color: var(--marker); }
+.talk-event:target time, .talk-event.is-preview time { color: var(--dot); }
 
 #talk-timeline {
   grid-area: 1 / 2;
   position: sticky;
   top: var(--talk-top);
   z-index: 4;
-  width: clamp(228px, 17vw, 248px);
+  width: clamp(236px, 17vw, 248px);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -109,9 +120,27 @@ html[data-theme="dark"] #invited-talks {
 }
 .timeline-heading strong { font-size: 17px; }
 #talk-count { font-size: 13px; color: var(--muted); }
+.timeline-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 4px 7px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.timeline-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.timeline-legend span::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+#talk-timeline .is-organized { --dot: var(--organized); }
 #timeline-months {
-  max-height: calc(100vh - var(--talk-top) - 60px);
-  max-height: calc(100dvh - var(--talk-top) - 60px);
+  max-height: calc(100vh - var(--talk-top) - 88px);
+  max-height: calc(100dvh - var(--talk-top) - 88px);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--axis) transparent;
@@ -127,7 +156,7 @@ html[data-theme="dark"] #invited-talks {
 .timeline-month::before {
   content: "";
   position: absolute;
-  left: calc(var(--date-width) + var(--step) / 2 - 1px);
+  left: calc(var(--date-width) + var(--slot) / 2 - 1px);
   width: 2px;
   top: 0;
   bottom: 0;
@@ -150,7 +179,7 @@ html[data-theme="dark"] #invited-talks {
 #talk-timeline .timeline-dot {
   display: grid;
   place-items: center;
-  width: var(--step);
+  width: var(--slot);
   height: var(--step);
   position: relative;
   border-radius: 50%;
@@ -166,8 +195,7 @@ html[data-theme="dark"] #invited-talks {
 }
 .timeline-dot:focus-visible::after,
 .timeline-dot[aria-current]::after, .timeline-dot.is-preview::after {
-  background: var(--marker);
-  box-shadow: 0 0 0 2px var(--global-bg-color), 0 0 0 4px var(--marker);
+  box-shadow: 0 0 0 2px var(--global-bg-color), 0 0 0 4px var(--dot);
 }
 #talk-preview {
   position: absolute;
@@ -186,13 +214,13 @@ html[data-theme="dark"] #invited-talks {
 #timeline-toggle { display: none; }
 @media (min-width: 760px) {
   #invited-talks {
-    --step: clamp(24px, (100dvh - var(--talk-top) - 110px) / var(--month-count, 1), 28px);
+    --step: clamp(24px, (100dvh - var(--talk-top) - 138px) / var(--month-count, 1), 28px);
   }
 }
 @media (max-width: 759px) {
   /* Keep the open panel above the footer at the end of the list. */
   #main { position: relative; z-index: 1; }
-  #invited-talks { display: block; --step: 36px; }
+  #invited-talks { display: block; --step: 36px; --slot: 30px; }
   #talk-timeline {
     top: calc(var(--talk-top) - 12px);
     scroll-margin-top: var(--talk-top);
@@ -226,8 +254,8 @@ html[data-theme="dark"] #invited-talks {
     box-shadow: 0 5px 22px rgba(15, 40, 66, .14);
   }
   #timeline-months {
-    max-height: calc(100vh - var(--talk-top) - 123px);
-    max-height: calc(100dvh - var(--talk-top) - 123px);
+    max-height: calc(100vh - var(--talk-top) - 151px);
+    max-height: calc(100dvh - var(--talk-top) - 151px);
     overscroll-behavior: contain;
   }
   #timeline-toggle[aria-expanded="false"] + #timeline-panel, #talk-preview { display: none; }
@@ -240,7 +268,7 @@ html[data-theme="dark"] #invited-talks {
 </style>
 
 <div id="invited-talks">
-  <aside id="talk-timeline" aria-label="Invited talk timeline" hidden>
+  <aside id="talk-timeline" aria-label="Timeline of invited talks and organized events" hidden>
     <button type="button" id="timeline-toggle" aria-controls="timeline-panel" aria-expanded="false">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path d="M3 2h1v12H3zM7 2h8v1H7zm0 5.5h8v1H7zM7 13h8v1H7z"/>
@@ -250,7 +278,11 @@ html[data-theme="dark"] #invited-talks {
     </button>
     <div id="timeline-panel">
       <div class="timeline-heading"><strong>Timeline</strong><span id="talk-count"></span></div>
-      <nav id="timeline-months" aria-label="Jump to a talk by month"></nav>
+      <div class="timeline-legend">
+        <span>Invited talks</span>
+        <span class="is-organized">Organized events</span>
+      </div>
+      <nav id="timeline-months" aria-label="Jump to a talk or organized event by month"></nav>
     </div>
     <div id="talk-preview" aria-hidden="true" hidden></div>
   </aside>
@@ -358,7 +390,7 @@ html[data-theme="dark"] #invited-talks {
 
   const masthead = document.querySelector(".masthead");
   function alignTimeline() {
-    section.style.setProperty("--talk-top", (masthead.offsetHeight + 12) + "px");
+    section.closest("#main").style.setProperty("--talk-top", (masthead.offsetHeight + 12) + "px");
   }
   if (masthead) {
     alignTimeline();
@@ -367,17 +399,18 @@ html[data-theme="dark"] #invited-talks {
 
   function hidePreview() {
     preview.hidden = true;
-    section.querySelectorAll(".is-preview").forEach(el => el.classList.remove("is-preview"));
+    document.querySelectorAll("#invited-talks .is-preview, .organized-event.is-preview").forEach(el => el.classList.remove("is-preview"));
   }
 
-  function showPreview(dot, talk, title) {
+  function showPreview(dot, talk, title, details) {
     if (mobile.matches || dot.classList.contains("is-preview")) return;
     hidePreview();
     dot.classList.add("is-preview");
     talk.classList.add("is-preview");
     const heading = document.createElement("strong");
     heading.textContent = title;
-    preview.replaceChildren(heading, talk.textContent);
+    preview.classList.toggle("is-organized", dot.classList.contains("is-organized"));
+    preview.replaceChildren(heading, details);
     preview.hidden = false;
     const pos = dot.getBoundingClientRect();
     const top = pos.top + (pos.height - preview.offsetHeight) / 2;
@@ -387,11 +420,13 @@ html[data-theme="dark"] #invited-talks {
     preview.style.top = (y - sidebar.getBoundingClientRect().top) + "px";
   }
 
-  section.querySelectorAll(".talk-event").forEach((talk, index) => {
+  /* Keep the original talk order within each month, then append organized events. */
+  const entries = [...section.querySelectorAll(".talk-event"), ...document.querySelectorAll(".organized-event")];
+  entries.forEach((talk, index) => {
     const time = talk.querySelector("time");
     if (!time) return;
     if (!talk.id || document.getElementById(talk.id) !== talk) talk.id = "talk-entry-" + index;
-    const month = time.textContent.trim();
+    const month = time.dateTime.slice(0, 7).replace("-", ".");
     if (!rows.has(month)) rows.set(month, []);
     rows.get(month).push(talk);
   });
@@ -406,16 +441,21 @@ html[data-theme="dark"] #invited-talks {
     previousYear = year;
     const points = document.createElement("div");
     points.className = "timeline-points";
-    row.append(rows.get(month)[0].querySelector("time").cloneNode(true), points);
+    const label = document.createElement("time");
+    label.dateTime = month.replace(".", "-");
+    label.textContent = month;
+    row.append(label, points);
 
     rows.get(month).forEach(talk => {
       const title = talk.closest("li").querySelector("strong").textContent;
+      const organized = talk.classList.contains("organized-event");
+      const details = (talk.querySelector(".event-details") || talk).textContent.trim();
       const dot = document.createElement("a");
-      dot.className = "timeline-dot";
+      dot.className = organized ? "timeline-dot is-organized" : "timeline-dot";
       dot.href = "#" + talk.id;
-      dot.setAttribute("aria-label", talk.textContent + " — " + title);
-      dot.addEventListener("mousemove", () => showPreview(dot, talk, title));
-      dot.addEventListener("focus", () => { if (dot.matches(":focus-visible")) showPreview(dot, talk, title); });
+      dot.setAttribute("aria-label", (organized ? "Organized event — " : "") + details + " — " + title);
+      dot.addEventListener("mousemove", () => showPreview(dot, talk, title, details));
+      dot.addEventListener("focus", () => { if (dot.matches(":focus-visible")) showPreview(dot, talk, title, details); });
       dot.addEventListener("mouseleave", hidePreview);
       dot.addEventListener("blur", hidePreview);
       dot.addEventListener("click", event => {
@@ -463,7 +503,7 @@ html[data-theme="dark"] #invited-talks {
   window.addEventListener("scroll", () => { if (!preview.hidden) hidePreview(); }, { passive: true });
   window.addEventListener("resize", hidePreview);
   window.addEventListener("hashchange", markCurrent);
-  document.getElementById("talk-count").textContent = dots.size + " talks";
+  document.getElementById("talk-count").textContent = dots.size + " events";
   section.style.setProperty("--month-count", rows.size);
   sidebar.hidden = !dots.size;
   markCurrent();
