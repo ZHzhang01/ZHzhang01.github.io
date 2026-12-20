@@ -94,6 +94,7 @@ html[data-theme="dark"] #invited-talks {
   border-radius: 3px;
 }
 .talk-event time { font-variant-numeric: tabular-nums; }
+.talk-event > strong > em, #talk-preview strong > em { color: var(--dot); }
 .talk-event:target, .talk-event.is-preview {
   background: var(--highlight);
   box-shadow: -3px 0 var(--dot);
@@ -210,7 +211,7 @@ html[data-theme="dark"] #invited-talks {
   line-height: 1.45;
   pointer-events: none;
 }
-#talk-preview strong { display: block; margin-bottom: 5px; color: var(--dot); }
+#talk-preview > strong:first-child { display: block; margin-bottom: 5px; color: var(--dot); }
 #timeline-toggle { display: none; }
 @media (min-width: 760px) {
   #invited-talks {
@@ -410,7 +411,7 @@ html[data-theme="dark"] #invited-talks {
     const heading = document.createElement("strong");
     heading.textContent = title;
     preview.classList.toggle("is-organized", dot.classList.contains("is-organized"));
-    preview.replaceChildren(heading, details);
+    preview.replaceChildren(heading, ...Array.from(details.childNodes, node => node.cloneNode(true)));
     preview.hidden = false;
     const pos = dot.getBoundingClientRect();
     const top = pos.top + (pos.height - preview.offsetHeight) / 2;
@@ -449,11 +450,11 @@ html[data-theme="dark"] #invited-talks {
     rows.get(month).forEach(talk => {
       const title = talk.closest("li").querySelector("strong").textContent;
       const organized = talk.classList.contains("organized-event");
-      const details = (talk.querySelector(".event-details") || talk).textContent.trim();
+      const details = talk.querySelector(".event-details") || talk;
       const dot = document.createElement("a");
       dot.className = organized ? "timeline-dot is-organized" : "timeline-dot";
       dot.href = "#" + talk.id;
-      dot.setAttribute("aria-label", (organized ? "Organized event — " : "") + details + " — " + title);
+      dot.setAttribute("aria-label", (organized ? "Organized event — " : "") + details.textContent.trim() + " — " + title);
       dot.addEventListener("mousemove", () => showPreview(dot, talk, title, details));
       dot.addEventListener("focus", () => { if (dot.matches(":focus-visible")) showPreview(dot, talk, title, details); });
       dot.addEventListener("mouseleave", hidePreview);
