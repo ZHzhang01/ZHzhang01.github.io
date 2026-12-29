@@ -802,4 +802,4 @@ Gold Medal, 2018 Chinese Undergraduate Mathematics Competition Final (CMC; Top 1
 }());
 </script>
 
-<script defer src="/assets/js/sfm-radar.js"></script>
+<script defer src="/assets/js/sfm-radar.js?v=a185cc6"></script>
