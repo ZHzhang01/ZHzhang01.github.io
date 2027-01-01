@@ -518,9 +518,9 @@ html[data-theme="dark"] .page__content a.publication-citation:focus {
 
 **重点围绕三个方向开展研究：**
 
-1. **统计与因果基础模型：** 研究基于上下文学习的通用统计推断、因果推理及跨场景泛化；
-2. **可信人工智能：** 研究复杂环境下模型的可靠性、不确定性量化及统计性能极限，构建开放的基础模型评测与验证体系；
-3. **科学智能与自主决策：** 研究自动化实验设计、序贯决策及科学智能体的持续学习机制，推动人工智能从关联预测走向因果推理、主动实验与科学发现，并探索其在生命科学、智能交通等领域的交叉应用。
+1. **科学评估：** 研究复杂环境下模型的可靠性、不确定性量化及统计性能极限，构建开放的基础模型评测与验证体系；
+2. **统计基础模型：** 研究基于上下文学习的通用统计基础模型，覆盖筛选、预测、推断、决策等任务；
+3. **垂类应用与科学发现：** 研究自动化实验设计、序贯决策及科学智能体的持续学习机制，推动人工智能从关联预测走向因果推理、主动实验与科学发现，并探索其在生命科学、智能交通、经济金融等领域的交叉应用。
 
 <img src="/images/Statistical_Foundation_Model_Radar.png" width="1558" height="878" style="max-width: 100%; height: auto;" alt="雷达图比较统计基础模型、经典数理统计、预测模型和通用模型在统计任务覆盖度、性能以及时间与词元效率上的表现">
 
@@ -622,9 +622,9 @@ My research focuses on the theoretical foundations of artificial intelligence, c
 
 **I pursue three main research directions:**
 
-1. **Statistical and causal foundation models:** General-purpose statistical inference, causal reasoning, and generalization across settings through in-context learning;
-2. **Trustworthy artificial intelligence:** Model reliability, uncertainty quantification, and statistical performance limits in complex environments, together with an open evaluation and verification framework for foundation models;
-3. **AI for science and autonomous decision-making:** Automated experimental design, sequential decision-making, and continual learning for scientific agents, advancing AI from associational prediction toward causal reasoning, active experimentation, and scientific discovery, with interdisciplinary applications in life sciences and intelligent transportation.
+1. **Scientific evaluation:** Model reliability, uncertainty quantification, and statistical performance limits in complex environments, together with an open evaluation and verification framework for foundation models;
+2. **Statistical foundation models:** General-purpose statistical foundation models that use in-context learning for tasks such as screening, prediction, inference, and decision-making;
+3. **Domain-specific applications and scientific discovery:** Automated experimental design, sequential decision-making, and continual learning for scientific agents, advancing AI from associational prediction toward causal reasoning, active experimentation, and scientific discovery, with interdisciplinary applications in the life sciences, intelligent transportation, economics, and finance.
 
 <img src="/images/Statistical_Foundation_Model_Radar.png" width="1558" height="878" style="max-width: 100%; height: auto;" alt="Radar chart comparing statistical foundation models, classical mathematical statistics, predictive models and general-purpose models on statistical task coverage, performance, and time and token efficiency">
 
